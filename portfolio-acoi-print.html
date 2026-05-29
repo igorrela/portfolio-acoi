@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>ACOI Corp · Portfólio (PDF)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0a2540;--navy-2:#0d3357;--navy-deep:#06192e;
+    --teal:#1aa6a0;--teal-soft:#7fd1cc;--gold:#c9a24b;
+    --ink:#16202c;--muted:#5a6b7b;--line:#e3e8ee;--bg:#f4f6f9;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  @page{size:297mm 210mm;margin:0}
+  html,body{font-family:'Inter',sans-serif;color:var(--ink);font-size:11pt;line-height:1.5}
+  h1,h2,h3,h4{font-family:'Fraunces',Georgia,serif;font-weight:600;line-height:1.1;letter-spacing:-.01em}
+  img{display:block}
+
+  .page{width:297mm;height:210mm;padding:14mm 15mm;page-break-after:always;overflow:hidden;position:relative;background:#fff;display:flex;flex-direction:column}
+  .page:last-child{page-break-after:auto}
+
+  .eyebrow{font-weight:700;font-size:8.5pt;letter-spacing:.2em;text-transform:uppercase;color:var(--teal);display:flex;align-items:center;gap:8px;margin-bottom:5mm}
+  .eyebrow::before{content:"";width:22px;height:1.5px;background:var(--teal)}
+  .eyebrow.light{color:var(--teal-soft)}.eyebrow.light::before{background:var(--teal-soft)}
+  .ptitle{font-size:26pt;color:var(--navy);margin-bottom:6mm;letter-spacing:-.02em}
+  .lead{font-size:12pt;color:var(--muted)}
+
+  /* COVER */
+  .cover{padding:0;color:#fff;justify-content:space-between;
+    background:linear-gradient(115deg,rgba(6,25,46,.95) 0%,rgba(10,37,64,.8) 50%,rgba(13,51,87,.55) 100%),
+      url('https://corp.acoi.com.br/wp-content/uploads/2024/11/24_Sede-Administrativa_GG_ACOI_-1.png');
+    background-size:cover;background-position:center}
+  .cover-pad{padding:16mm 18mm;display:flex;flex-direction:column;justify-content:space-between;height:100%}
+  .cover-top{display:flex;justify-content:space-between;align-items:center}
+  .cover-logo{height:13mm;filter:brightness(0) invert(1)}
+  .cover-tag{font-size:8.5pt;letter-spacing:.18em;text-transform:uppercase;color:var(--teal-soft);font-weight:600}
+  .badge{display:inline-block;align-self:flex-start;background:rgba(201,162,75,.18);border:1px solid rgba(201,162,75,.55);color:var(--gold);
+    padding:5px 14px;border-radius:50px;font-size:8.5pt;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:7mm}
+  .cover h1{font-size:46pt;font-weight:600;max-width:20ch;margin-bottom:7mm;letter-spacing:-.02em}
+  .cover h1 em{font-style:normal;color:var(--teal-soft)}
+  .cover-lead{font-size:13pt;max-width:62ch;color:#d6e0ea;font-weight:300}
+  .cover-meta{display:flex;gap:18mm;border-top:1px solid rgba(255,255,255,.22);padding-top:7mm;margin-top:8mm}
+  .cover-meta .n{font-family:'Fraunces';font-size:24pt;font-weight:600;line-height:1}
+  .cover-meta .l{font-size:8.5pt;color:#aebccb;margin-top:4px}
+
+  /* ABOUT */
+  .two{display:flex;gap:14mm;flex:1}
+  .about-txt p{margin-bottom:4mm;color:#33424f;font-size:11pt}
+  .about-txt p strong{color:var(--navy)}
+  .founder{background:var(--bg);border:1px solid var(--line);border-radius:5mm;padding:10mm 9mm;align-self:center;width:78mm;flex:none;position:relative}
+  .founder::before{content:"“";font-family:'Fraunces';position:absolute;top:-2mm;left:7mm;font-size:60pt;color:var(--teal);opacity:.25}
+  .founder p{font-family:'Fraunces';font-size:14pt;font-style:italic;color:var(--navy);line-height:1.4;margin-bottom:5mm;position:relative}
+  .founder .who{font-size:9.5pt;color:var(--muted)}.founder .who b{color:var(--ink);display:block;font-size:10.5pt}
+  .statsbar{display:flex;background:var(--navy);border-radius:4mm;color:#fff;margin-top:8mm}
+  .statsbar .c{flex:1;text-align:center;padding:7mm 4mm;border-right:1px solid rgba(255,255,255,.14)}
+  .statsbar .c:last-child{border-right:none}
+  .statsbar .n{font-family:'Fraunces';font-size:22pt;font-weight:600;line-height:1}
+  .statsbar .n span{color:var(--teal-soft)}
+  .statsbar .l{font-size:8.5pt;color:#aebccb;margin-top:3mm}
+
+  /* SERVICES */
+  .cards3{display:flex;gap:8mm;flex:1}
+  .card{flex:1;background:var(--bg);border:1px solid var(--line);border-radius:5mm;padding:9mm 8mm}
+  .card .ico{width:13mm;height:13mm;border-radius:3mm;background:var(--navy);color:var(--teal-soft);display:flex;align-items:center;justify-content:center;font-family:'Fraunces';font-size:16pt;font-weight:600;margin-bottom:5mm}
+  .card h3{font-size:15pt;color:var(--navy);margin-bottom:3mm}
+  .card>p{font-size:10pt;color:var(--muted);margin-bottom:4mm}
+  .card ul{list-style:none;display:grid;gap:3mm}
+  .card ul li{font-size:9.5pt;color:#33424f;padding-left:5mm;position:relative}
+  .card ul li::before{content:"";position:absolute;left:0;top:2mm;width:2mm;height:2mm;border-radius:50%;background:var(--teal)}
+  .sectorrow{display:flex;flex-wrap:wrap;gap:3mm;margin-top:8mm}
+  .sector{background:#fff;border:1px solid var(--line);border-radius:50px;padding:3mm 6mm;font-weight:600;color:var(--navy-2);font-size:10pt}
+  .sector b{color:var(--teal);font-family:'Fraunces';margin-right:2mm}
+
+  /* FEATURED CASE PAGE */
+  .scope{display:flex;gap:3mm;flex-wrap:wrap;margin-bottom:5mm}
+  .scope span{background:rgba(26,166,160,.1);color:#0f7b76;border:1px solid rgba(26,166,160,.3);font-size:8pt;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:3px 10px;border-radius:50px}
+  .scope span.gold{background:rgba(201,162,75,.14);color:#9c7a1f;border-color:rgba(201,162,75,.45)}
+  .loc{font-size:9pt;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);font-weight:700;margin-bottom:3mm}
+  .ctitle{font-size:23pt;color:var(--navy);margin-bottom:3mm;letter-spacing:-.01em}
+  .csub{font-size:11pt;color:var(--muted);margin-bottom:5mm}
+  .hero{width:100%;height:74mm;object-fit:cover;border-radius:4mm;background:#dfe5ec;margin-bottom:6mm}
+  .cbody{display:flex;gap:12mm;flex:1}
+  .cbody .txt{flex:1.35}
+  .cbody .txt p{font-size:10pt;color:#33424f;margin-bottom:3mm}
+  .highlights{list-style:none;display:grid;gap:2.5mm;margin-top:3mm}
+  .highlights li{position:relative;padding-left:7mm;font-size:9.5pt;color:#33424f}
+  .highlights li::before{content:"";position:absolute;left:0;top:1.6mm;width:3.4mm;height:3.4mm;border-radius:50%;background:var(--teal)}
+  .specs{flex:1;border-top:2px solid var(--navy);align-self:flex-start;padding-top:1mm}
+  .specs .r{display:flex;justify-content:space-between;gap:5mm;padding:2.6mm 0;border-bottom:1px solid var(--line)}
+  .specs .k{font-size:8.5pt;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+  .specs .v{font-size:9.5pt;font-weight:600;color:var(--navy);text-align:right}
+
+  /* MINI CASES (2 per page) */
+  .minis{display:flex;gap:10mm;flex:1}
+  .mini{flex:1;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:5mm;overflow:hidden}
+  .mini .img{position:relative;height:82mm;background:#dfe5ec}
+  .mini .img img{width:100%;height:100%;object-fit:cover}
+  .mini .pin{position:absolute;left:5mm;top:5mm;background:rgba(6,25,46,.85);color:#fff;font-size:7.5pt;font-weight:600;letter-spacing:.05em;text-transform:uppercase;padding:2mm 4mm;border-radius:50px}
+  .mini .stag{position:absolute;right:5mm;top:5mm;background:var(--teal);color:#03251f;font-size:7pt;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2mm 4mm;border-radius:50px}
+  .mini .stag.only{background:var(--gold);color:#241a00}
+  .mini .mb{padding:7mm 7mm;flex:1;display:flex;flex-direction:column}
+  .mini .ml{font-size:8pt;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);font-weight:700}
+  .mini h4{font-size:16pt;color:var(--navy);margin:2mm 0 2mm}
+  .mini .mt{font-size:9.5pt;color:var(--muted);margin-bottom:5mm}
+  .mini .mt strong{color:var(--navy)}
+  .mini .ms{display:flex;gap:8mm;border-top:1px solid var(--line);padding-top:4mm;margin-top:auto}
+  .mini .ms .mn{font-family:'Fraunces';font-size:15pt;font-weight:600;color:var(--navy);line-height:1}
+  .mini .ms .msl{font-size:7.5pt;color:var(--muted);margin-top:1.5mm}
+
+  /* GALLERY */
+  .gal{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:6mm;flex:1}
+  .gal img{width:100%;height:100%;object-fit:cover;border-radius:4mm;background:#dfe5ec}
+
+  /* METHOD + CLIENTS */
+  .method-page{background:var(--navy);color:#fff}
+  .method-page .ptitle{color:#fff}.method-page .lead{color:#aebccb}
+  .steps{display:flex;gap:7mm;margin:2mm 0 10mm}
+  .step{flex:1;border-top:2px solid var(--teal);padding-top:5mm}
+  .step .sn{font-family:'Fraunces';font-size:10pt;color:var(--teal-soft);font-weight:600;letter-spacing:.08em}
+  .step h4{font-size:14pt;margin:3mm 0 3mm}
+  .step p{font-size:9.5pt;color:#aebccb}
+  .clients-title{font-family:'Fraunces';font-size:15pt;margin:4mm 0 4mm;color:#fff}
+  .chips{display:flex;flex-wrap:wrap;gap:3mm}
+  .chip{border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);border-radius:50px;padding:3mm 6mm;font-weight:600;color:#e6edf4;font-size:10pt}
+
+  /* CTA */
+  .cta{background:linear-gradient(120deg,var(--navy-deep),var(--navy-2));color:#fff;align-items:center;justify-content:center;text-align:center}
+  .cta h2{font-size:34pt;max-width:22ch;margin:5mm auto 5mm}
+  .cta p{font-size:12pt;color:#cdd8e3;max-width:60ch;margin:0 auto 10mm;font-weight:300}
+  .contacts{display:flex;gap:5mm;justify-content:center;flex-wrap:wrap}
+  .contact{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:4mm;padding:6mm 9mm;min-width:52mm}
+  .contact .cl{font-size:8pt;letter-spacing:.1em;text-transform:uppercase;color:var(--teal-soft)}
+  .contact .cv{font-size:11pt;font-weight:600;margin-top:2mm}
+  .cta-logo{height:9mm;filter:brightness(0) invert(1);opacity:.9;margin-bottom:8mm}
+</style>
+</head>
+<body>
+
+<!-- P1 COVER -->
+<section class="page cover">
+  <div class="cover-pad">
+    <div class="cover-top">
+      <img class="cover-logo" src="https://corp.acoi.com.br/wp-content/uploads/2024/10/logo-acoi-corp-horizontal-1.png" alt="ACOI Corp">
+      <span class="cover-tag">Portfólio · 2026</span>
+    </div>
+    <div>
+      <span class="badge">Projetos &amp; Obras · Multissetorial</span>
+      <h1>Nós <em>projetamos</em> e <em>construímos</em> o que importa</h1>
+      <p class="cover-lead">Há 20 anos a ACOI entrega empreendimentos do projeto à chave na mão — indústria, saúde, corporativo, varejo, residencial e infraestrutura. Engenharia de alta performance, do desenho técnico ao gerenciamento da obra.</p>
+      <div class="cover-meta">
+        <div><div class="n">20</div><div class="l">anos de atuação</div></div>
+        <div><div class="n">+100.000</div><div class="l">m² construídos</div></div>
+        <div><div class="n">Projeto + Obra</div><div class="l">ciclo completo</div></div>
+        <div><div class="n">7</div><div class="l">setores atendidos</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- P2 ABOUT + STATS -->
+<section class="page">
+  <span class="eyebrow">Quem somos</span>
+  <h2 class="ptitle">Engenharia que nasce no projeto e se prova na obra</h2>
+  <div class="two">
+    <div class="about-txt">
+      <p>A <strong>ACOI Corp</strong> é a divisão de obras corporativas, industriais e de saúde da ACOI Construtora. Há <strong>20 anos</strong> projetamos e executamos empreendimentos sobre bases sólidas e grande capacidade de inovar — investindo em pessoas, tecnologia e qualidade.</p>
+      <p>Nosso diferencial é o <strong>ciclo completo</strong>: desenvolvemos o <strong>projeto arquitetônico e complementares</strong>, executamos a <strong>construção e a infraestrutura</strong> e fazemos o <strong>gerenciamento integral</strong> da obra. Tudo sob um único responsável técnico — coerência entre o que se desenha e o que se constrói.</p>
+      <p>Já entregamos de complexos industriais a ambientes de saúde — inclusive obras com a operação do cliente <strong>funcionando o tempo todo</strong>, sem interrupção.</p>
+    </div>
+    <div class="founder">
+      <p>Construir para melhorar a qualidade de vida das pessoas, com o melhor custo-benefício, transparência e ética.</p>
+      <div class="who"><b>Engº Otto Junqueira Cintra</b>Fundador · Engenheiro Civil (USF) · 45+ anos de carreira</div>
+    </div>
+  </div>
+  <div class="statsbar">
+    <div class="c"><div class="n">20<span> anos</span></div><div class="l">de experiência</div></div>
+    <div class="c"><div class="n">+100<span>k m²</span></div><div class="l">construídos</div></div>
+    <div class="c"><div class="n">10<span>+</span></div><div class="l">grandes obras de referência</div></div>
+    <div class="c"><div class="n">100<span>%</span></div><div class="l">projeto + obra + gerenciamento</div></div>
+  </div>
+</section>
+
+<!-- P3 SERVICES + SECTORS -->
+<section class="page">
+  <span class="eyebrow">O que fazemos</span>
+  <h2 class="ptitle">Do projeto à entrega — uma única engenharia responsável</h2>
+  <div class="cards3">
+    <div class="card"><div class="ico">P</div><h3>Projetos</h3>
+      <p>Concepção e desenvolvimento técnico completo, com compatibilização entre disciplinas.</p>
+      <ul><li>Projeto arquitetônico</li><li>Projetos complementares</li><li>Compatibilização e detalhamento</li><li>Estudos de viabilidade</li></ul></div>
+    <div class="card"><div class="ico">O</div><h3>Obras completas</h3>
+      <p>Execução do canteiro à chave na mão, com controle tecnológico e segurança.</p>
+      <ul><li>Construção e infraestrutura</li><li>Estruturas pré-fabricadas de concreto</li><li>Reforço e recuperação estrutural</li><li>Gerenciamento integral da obra</li></ul></div>
+    <div class="card"><div class="ico">F</div><h3>Fachadas &amp; Retrofit</h3>
+      <p>Envelopes construtivos e modernização de edificações existentes.</p>
+      <ul><li>Fachadas envidraçadas e em ACM</li><li>Ampliações verticais (novos pavimentos)</li><li>Retrofit com operação em andamento</li><li>Conforto térmico e acessibilidade</li></ul></div>
+  </div>
+  <div class="sectorrow">
+    <div class="sector"><b>01</b>Indústria</div>
+    <div class="sector"><b>02</b>Saúde &amp; Clínicas</div>
+    <div class="sector"><b>03</b>Corporativo</div>
+    <div class="sector"><b>04</b>Comercial &amp; Varejo</div>
+    <div class="sector"><b>05</b>Residencial</div>
+    <div class="sector"><b>06</b>Infraestrutura</div>
+    <div class="sector"><b>07</b>Educação &amp; Religioso</div>
+  </div>
+</section>
+
+<!-- P4 SPDM -->
+<section class="page">
+  <div class="loc">Hospital São Paulo · SPDM · Vila Clementino — São Paulo / SP</div>
+  <h2 class="ctitle">Reforço e recuperação estrutural com o hospital em operação</h2>
+  <div class="scope"><span class="gold">Obra · Reforço estrutural</span><span>Ambiente hospitalar em operação</span><span>Prazo recorde · 60 dias</span></div>
+  <img class="hero" src="img/spdm-fachada.jpg" alt="Hospital São Paulo">
+  <div class="cbody">
+    <div class="txt">
+      <p>Tivemos a confiança do <strong>Hospital São Paulo (SPDM)</strong> para uma das intervenções mais delicadas que existem: uma <strong>intervenção crítica de alta precisão técnica</strong> nos dois primeiros pavimentos de um edifício de quase 60 anos, com o pronto-socorro funcionando e sob acompanhamento da imprensa.</p>
+      <p>A solução combinou <strong>argamassa de cura rápida (&gt; 30 MPa em 24h)</strong> com argamassa armada integrada à laje original — recuperando <strong>34 pilares estruturais em prazo recorde de 60 dias</strong>, sem interromper o atendimento médico.</p>
+      <ul class="highlights">
+        <li><strong>34 pilares</strong> recuperados em <strong>60 dias</strong></li>
+        <li>+1.000 m² de contrapiso armado · ~400 m² de laje</li>
+        <li>4.000 kg de aço · +17.000 kg de argamassa de alta performance</li>
+      </ul>
+    </div>
+    <div class="specs">
+      <div class="r"><span class="k">Cliente</span><span class="v">Hospital São Paulo · SPDM</span></div>
+      <div class="r"><span class="k">Tipo</span><span class="v">Pronto-Socorro · Reforço</span></div>
+      <div class="r"><span class="k">Escopo</span><span class="v">Obra + Gerenciamento</span></div>
+      <div class="r"><span class="k">Área</span><span class="v">2.355 m²</span></div>
+      <div class="r"><span class="k">Prazo</span><span class="v">60 dias (2022–23)</span></div>
+      <div class="r"><span class="k">Condição</span><span class="v">Hospital funcionando</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- P5 INTERMÉDICA -->
+<section class="page">
+  <div class="loc">Intermédica Notre Dame · Centro Clínico Prudente de Moraes — Jundiaí / SP</div>
+  <h2 class="ctitle">Fachada nova e novo pavimento, com a clínica funcionando</h2>
+  <div class="scope"><span>Projeto</span><span>Obra</span><span>Fachada</span><span>Ampliação vertical</span></div>
+  <img class="hero" src="img/intermedica-fachada-4400.jpg" alt="Intermédica Notre Dame">
+  <div class="cbody">
+    <div class="txt">
+      <p>A ACOI <strong>concebeu e executou uma fachada nova</strong> para o Centro Clínico — em painéis com identidade contemporânea — e <strong>construiu um novo pavimento sobre a edificação existente</strong>, ampliando a área útil da clínica.</p>
+      <p>O desafio: erguer estrutura, lajes e fachada <strong>sem interromper o atendimento</strong> aos pacientes. Sequenciamento rigoroso, isolamento de frentes e controle total de segurança — em sistema misto (steel deck).</p>
+      <ul class="highlights">
+        <li><strong>Projeto + obra</strong> de fachada completa</li>
+        <li>Novo pavimento sobre o edifício existente</li>
+        <li>Obra com a <strong>clínica em operação</strong>, sem parar</li>
+      </ul>
+    </div>
+    <div class="specs">
+      <div class="r"><span class="k">Cliente</span><span class="v">Intermédica Notre Dame</span></div>
+      <div class="r"><span class="k">Local</span><span class="v">Jundiaí / SP</span></div>
+      <div class="r"><span class="k">Escopo</span><span class="v">Projeto + Obra + Gerenc.</span></div>
+      <div class="r"><span class="k">Período</span><span class="v">Set/2016 – Mar/2017</span></div>
+      <div class="r"><span class="k">Condição</span><span class="v">Clínica em atendimento</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- P6 VETNIL + HEALTH QUALITY -->
+<section class="page">
+  <span class="eyebrow">Repertório · Indústria</span>
+  <h2 class="ptitle" style="font-size:21pt;margin-bottom:6mm">Complexos industriais projetados e construídos</h2>
+  <div class="minis">
+    <div class="mini">
+      <div class="img"><span class="pin">Louveira/SP · LEED Silver</span><span class="stag">Projeto + Obra</span><img src="img/vetnil-leed.jpg" alt="Vetnil"></div>
+      <div class="mb">
+        <div class="ml">Complexo logístico e industrial</div><h4>Vetnil</h4>
+        <div class="mt">Marco de parceria com uma das maiores empresas de produtos veterinários do Brasil. Galpões logísticos de alta capacidade, ETE e segurança com eclusas e portaria blindada — com <strong>certificação LEED Silver</strong>.</div>
+        <div class="ms"><div><div class="mn">8.486 m²</div><div class="msl">área construída</div></div><div><div class="mn">73.940 m²</div><div class="msl">terreno</div></div></div>
+      </div>
+    </div>
+    <div class="mini">
+      <div class="img"><span class="pin">Jarinu/SP · Setor saúde</span><span class="stag">Projeto + Obra</span><img src="img/health-quality-aerea.jpg" alt="Health Quality"></div>
+      <div class="mb">
+        <div class="ml">Sede industrial e logística</div><h4>Health Quality</h4>
+        <div class="mt">Construção estratégica para expansão produtiva: prédio administrativo moderno de 3 pavimentos, galpão de estoque e produção otimizados, em estrutura pré-fabricada de concreto.</div>
+        <div class="ms"><div><div class="mn">8.126 m²</div><div class="msl">área construída</div></div><div><div class="mn">20.000 m²</div><div class="msl">terreno</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- P7 ERCA + GRECO -->
+<section class="page">
+  <span class="eyebrow">Repertório · Indústria &amp; Corporativo</span>
+  <h2 class="ptitle" style="font-size:21pt;margin-bottom:6mm">Da planta industrial à fachada corporativa</h2>
+  <div class="minis">
+    <div class="mini">
+      <div class="img"><span class="pin">Itatiba/SP · Indústria química</span><span class="stag">Projeto + Obra</span><img src="img/erca-fachada.jpg" alt="ERCA"></div>
+      <div class="mb">
+        <div class="ml">Sede industrial e administrativa</div><h4>ERCA</h4>
+        <div class="mt">Projeto robusto com infraestrutura completa, reservatórios, caldeiras e pátios de manobra. Administrativo de 3 pavimentos com auditório, laboratórios e salas de alta tecnologia.</div>
+        <div class="ms"><div><div class="mn">9.070 m²</div><div class="msl">área construída</div></div><div><div class="mn">28.737 m²</div><div class="msl">terreno</div></div></div>
+      </div>
+    </div>
+    <div class="mini">
+      <div class="img"><span class="pin">Morungaba/SP · 579 m² de fachada de vidro</span><span class="stag only">Obra</span><img src="https://corp.acoi.com.br/wp-content/uploads/2024/11/23_Sede-Administrativa_GG_ACOI_.png" alt="Greco & Guerreiro"></div>
+      <div class="mb">
+        <div class="ml">Sede administrativa</div><h4>Greco &amp; Guerreiro</h4>
+        <div class="mt">Edifício de 3 pavimentos com <strong>579,45 m² de fachada envidraçada</strong>, conforto térmico, combate a incêndio e acessibilidade. Execução e gerenciamento.</div>
+        <div class="ms"><div><div class="mn">1.783 m²</div><div class="msl">área construída</div></div><div><div class="mn">7.300 m²</div><div class="msl">terreno</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- P8 JARDIM NICE + UNILEVER -->
+<section class="page">
+  <span class="eyebrow">Repertório · Residencial &amp; Retrofit</span>
+  <h2 class="ptitle" style="font-size:21pt;margin-bottom:6mm">Versáteis por experiência, não por improviso</h2>
+  <div class="minis">
+    <div class="mini">
+      <div class="img"><span class="pin">Residencial · Entregue 8 meses antes</span><span class="stag">Projeto + Obra</span><img src="img/jardim-nice.jpg" alt="Residencial Jardim Nice"></div>
+      <div class="mb">
+        <div class="ml">Alvenaria estrutural</div><h4>Residencial Jardim Nice</h4>
+        <div class="mt">Sucesso de vendas e engenharia: torre única de 14 pavimentos com lazer completo. <strong>Entregue 8 meses antes do prazo previsto.</strong></div>
+        <div class="ms"><div><div class="mn">58</div><div class="msl">apartamentos (59–67 m²)</div></div><div><div class="mn">14</div><div class="msl">pavimentos</div></div></div>
+      </div>
+    </div>
+    <div class="mini">
+      <div class="img"><span class="pin">Vinhedo/SP · Corporativo</span><span class="stag only">Retrofit · Obra</span><img src="img/unilever.jpg" alt="Unilever Vinhedo"></div>
+      <div class="mb">
+        <div class="ml">Unilever</div><h4>Unilever Vinhedo</h4>
+        <div class="mt">Modernização de áreas críticas em ambiente corporativo de alto padrão: revitalização completa da “Sala de Capabilities”, novas divisórias, revestimentos e hidráulica, com acabamentos premium em granito.</div>
+        <div class="ms"><div><div class="mn">Retrofit</div><div class="msl">áreas críticas</div></div><div><div class="mn">Premium</div><div class="msl">acabamentos</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- P9 SUPERMERCADO + ILHAS GREGAS -->
+<section class="page">
+  <span class="eyebrow">Repertório · Varejo &amp; Residencial</span>
+  <h2 class="ptitle" style="font-size:21pt;margin-bottom:6mm">Comercial e empreendimentos residenciais</h2>
+  <div class="minis">
+    <div class="mini">
+      <div class="img"><span class="pin">Itatiba/SP · Comercial &amp; varejo</span><span class="stag only">Projeto</span><img src="img/supermercado-real.jpg" alt="Supermercado Santo Antônio"></div>
+      <div class="mb">
+        <div class="ml">Loja e sede administrativa</div><h4>Supermercado Santo Antônio</h4>
+        <div class="mt">Projeto arquitetônico e executivo completo para um dos maiores varejistas da região: área de vendas moderna, cafeteria, galpão de estoque com docas e estacionamento para 146 veículos.</div>
+        <div class="ms"><div><div class="mn">3.820 m²</div><div class="msl">área construída</div></div><div><div class="mn">146</div><div class="msl">vagas</div></div></div>
+      </div>
+    </div>
+    <div class="mini">
+      <div class="img"><span class="pin">Itupeva/SP · +35% de área verde</span><span class="stag">Projeto + Obra</span><img src="img/ilhas-gregas.jpg" alt="Residencial Ilhas Gregas"></div>
+      <div class="mb">
+        <div class="ml">Empreendimento residencial</div><h4>Residencial Ilhas Gregas</h4>
+        <div class="mt">Sustentabilidade e magnitude: equilibra alta densidade habitacional com preservação ambiental rigorosa — 6 torres residenciais com <strong>+35% do terreno destinado a área verde</strong>.</div>
+        <div class="ms"><div><div class="mn">~32.990 m²</div><div class="msl">área construída</div></div><div><div class="mn">312</div><div class="msl">apartamentos · 6 torres</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- P10 METHOD + CLIENTS -->
+<section class="page method-page">
+  <span class="eyebrow light">Como trabalhamos</span>
+  <h2 class="ptitle">Um método que vai do desenho à entrega</h2>
+  <div class="steps">
+    <div class="step"><div class="sn">ETAPA 01</div><h4>Projeto</h4><p>Concepção arquitetônica, projetos complementares e compatibilização entre disciplinas.</p></div>
+    <div class="step"><div class="sn">ETAPA 02</div><h4>Planejamento</h4><p>Orçamento, cronograma, logística de canteiro e plano de segurança — inclusive para obras em operação.</p></div>
+    <div class="step"><div class="sn">ETAPA 03</div><h4>Execução</h4><p>Construção e infraestrutura com controle tecnológico, qualidade e gerenciamento integral.</p></div>
+    <div class="step"><div class="sn">ETAPA 04</div><h4>Entrega</h4><p>Comissionamento, documentação as-built e acompanhamento pós-obra.</p></div>
+  </div>
+  <div class="clients-title">Marcas que já confiaram suas obras à ACOI</div>
+  <div class="chips">
+    <span class="chip">Hospital São Paulo · SPDM</span><span class="chip">Intermédica Notre Dame</span><span class="chip">Unilever</span><span class="chip">Beiersdorf · Nivea</span>
+    <span class="chip">Dr. Oetker</span><span class="chip">Red Bull</span><span class="chip">Bosch</span><span class="chip">GE</span><span class="chip">Vetnil</span>
+    <span class="chip">Takasago</span><span class="chip">BorgWarner</span><span class="chip">Lubrizol</span><span class="chip">Avery Dennison</span><span class="chip">Queensberry</span><span class="chip">UNIP · Objetivo</span>
+  </div>
+</section>
+
+<!-- P11 CTA -->
+<section class="page cta">
+  <img class="cta-logo" src="https://corp.acoi.com.br/wp-content/uploads/2024/10/logo-acoi-corp-horizontal-1.png" alt="ACOI Corp">
+  <span class="eyebrow light" style="justify-content:center">Vamos conversar</span>
+  <h2>Tem um projeto ou obra em mente? A ACOI constrói com você.</h2>
+  <p>Do estudo de viabilidade à entrega das chaves, em qualquer setor. Fale com nosso time e receba uma proposta sob medida.</p>
+  <div class="contacts">
+    <div class="contact"><div class="cl">WhatsApp</div><div class="cv">+55 11 94229-9562</div></div>
+    <div class="contact"><div class="cl">Telefone</div><div class="cv">(11) 4538-4740</div></div>
+    <div class="contact"><div class="cl">E-mail</div><div class="cv">contato@acoi.com.br</div></div>
+    <div class="contact"><div class="cl">Site</div><div class="cv">corp.acoi.com.br</div></div>
+  </div>
+</section>
+
+</body>
+</html>
